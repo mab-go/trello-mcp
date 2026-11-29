@@ -89,7 +89,7 @@ response lists available list names. Label name matching in filters and
 ## Installation
 
 ```bash
-go install github.com/mab-go/trello-mcp@latest
+go install github.com/mab-go/trello-mcp/cmd/trello-mcp@latest
 ```
 
 Or build from source:
