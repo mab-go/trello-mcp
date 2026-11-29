@@ -24,7 +24,8 @@ your Trello account.
 Click **Allow**. The page displays your token. Copy it -- you will need it in
 your config file.
 
-The token does not expire unless you revoke it.
+The token does not expire unless you revoke it (see
+[Revoking a token](#revoking-a-token)).
 
 ---
 
@@ -93,3 +94,20 @@ calls, you need the board's ID. The easiest way:
 2. Ask your AI client to call `trello_boards` -- it returns all your boards with
    their IDs.
 3. Copy the desired board ID into `default_board` in your config file.
+
+---
+
+## Revoking a token
+
+trello-mcp has no `--revoke` flag. To revoke a token (for example, if it
+leaked or you no longer use trello-mcp), call the Trello API's delete-token
+endpoint, authenticating with the same API key and token:
+
+```bash
+curl -X DELETE \
+  "https://api.trello.com/1/tokens/YOUR_TOKEN?key=YOUR_API_KEY&token=YOUR_TOKEN"
+```
+
+After revocation, trello-mcp calls fail with an authorization error. To keep
+using trello-mcp, generate a new token (step 2) and update `token` in your
+config file.

@@ -45,9 +45,9 @@ This is the only network call the `auth` command makes.
 `auth --status` only checks that `config.json` exists and contains non-empty
 `api_key` and `token` fields. It does not call the Trello API.
 
-There is no `--revoke` flag. Trello tokens can be revoked manually via
-`https://trello.com/1/tokens/{token}?key={key}` (DELETE) or through the Trello
-UI under account settings. The SETUP.md documents this.
+There is no `--revoke` flag. Trello tokens can be revoked manually with
+`DELETE https://api.trello.com/1/tokens/{token}?key={key}&token={token}`.
+SETUP.md documents this under "Revoking a token".
 
 ---
 
@@ -91,8 +91,7 @@ Trello enforces two rate limits (per the Trello API docs):
 - **Per API key**: 300 requests per 10 seconds
 - **Per token**: 100 requests per 10 seconds
 
-The client reads rate limit response headers
-(`x-rate-limit-api-token-remaining`, etc.) for logging but does **not**
+The client does not read rate limit response headers and does **not**
 implement client-side throttling in v1. If a 429 is received, it is surfaced as
 a tool error with a message to wait and retry.
 
