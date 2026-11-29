@@ -3,10 +3,16 @@ version: 2
 builds:
   - main: ./cmd/trello-mcp
     binary: trello-mcp
+    # Static binaries: without this, the native linux/amd64 build links
+    # against the runner's glibc and fails on older distros and Alpine.
+    env:
+      - CGO_ENABLED=0
+    # Match the make, Docker, and go install builds: "v"-prefixed tag and a
+    # YYYY-MM-DD date.
     ldflags:
-      - -X github.com/mab-go/trello-mcp/internal/version.Version={{.Version}}
+      - -X github.com/mab-go/trello-mcp/internal/version.Version={{.Tag}}
       - -X github.com/mab-go/trello-mcp/internal/version.Commit={{.FullCommit}}
-      - -X github.com/mab-go/trello-mcp/internal/version.Date={{.Date}}
+      - -X github.com/mab-go/trello-mcp/internal/version.Date={{ time "2006-01-02" }}
     goos:
       - linux
       - windows

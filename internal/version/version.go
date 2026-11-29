@@ -1,10 +1,7 @@
 // Package version holds build-time version metadata.
 package version
 
-import (
-	"runtime/debug"
-	"strings"
-)
+import "runtime/debug"
 
 // defaultVersion is the placeholder used when no version was injected.
 const defaultVersion = "0.0.0"
@@ -28,13 +25,14 @@ func init() {
 
 // resolveVersion keeps an ldflags-injected version. Otherwise it returns the
 // module version from the build info (e.g. "v0.1.3" for
-// `go install ...@v0.1.3`) without its "v" prefix, to match release builds.
-// An empty or "(devel)" module version leaves the default in place.
+// `go install ...@v0.1.3`), keeping the "v" prefix like the make, Docker, and
+// goreleaser builds. An empty or "(devel)" module version leaves the default
+// in place.
 func resolveVersion(injected, module string) string {
 	if injected != defaultVersion || module == "" || module == "(devel)" {
 		return injected
 	}
-	return strings.TrimPrefix(module, "v")
+	return module
 }
 
 // ShortCommit returns the first 12 characters of the commit hash.
