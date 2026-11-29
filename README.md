@@ -28,6 +28,10 @@ through natural language.
 Trello MCP is distributed as a single compiled binary, works over stdio
 transport, and uses Trello API key + token authentication.
 
+> **Note:** trello-mcp is an independent, unofficial project. It is not
+> affiliated with, endorsed by, or sponsored by Atlassian. The Trello name is
+> used only to identify the service this server works with.
+
 ---
 
 ## Tools

@@ -23,7 +23,7 @@ var (
 	cmd = &cobra.Command{
 		Use:     "trello-mcp",
 		Short:   "Trello MCP Server",
-		Long:    "An MCP server for managing Trello boards, lists, and cards.",
+		Long:    "An unofficial MCP server for managing Trello boards, lists, and cards.",
 		Version: fmt.Sprintf("trello-mcp %s (%s; %s)", version.Version, version.ShortCommit(), version.Date),
 		RunE: func(_ *cobra.Command, _ []string) error {
 			return server.RunStdioServer()
