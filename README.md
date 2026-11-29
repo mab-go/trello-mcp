@@ -84,7 +84,7 @@ response lists available list names. Label name matching in filters and
 
 ## Requirements
 
-- Go (current stable)
+- Go 1.26.11 or later
 - A Trello account with API access
 - An MCP-compatible client (e.g., Claude Desktop, Claude Code)
 
