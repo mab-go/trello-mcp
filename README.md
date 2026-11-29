@@ -234,8 +234,13 @@ authenticated member's name and username.
 
 ### 4. Register with your MCP client
 
-**Claude Desktop:** Add to `claude_desktop_config.json` (typically at
-`~/.config/claude-desktop/claude_desktop_config.json`):
+**Claude Desktop:** Add to `claude_desktop_config.json`. In Claude Desktop,
+**Settings > Developer > Edit Config** opens it (creating it if missing). Its
+location by OS:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
 
 ```json
 {
@@ -250,19 +255,16 @@ authenticated member's name and username.
 
 Restart Claude Desktop. trello-mcp will appear in the tools list.
 
-**Claude Code:** Add to `~/.claude/settings.json` (user-level) or
-`.claude/settings.json` (project-level):
+**Claude Code:** Register the server with `claude mcp add`:
 
-```json
-{
-  "mcpServers": {
-    "trello": {
-      "command": "/home/YOUR_USERNAME/go/bin/trello-mcp",
-      "args": ["serve"]
-    }
-  }
-}
+```bash
+claude mcp add --scope user trello -- /home/YOUR_USERNAME/go/bin/trello-mcp serve
 ```
+
+`--scope user` makes trello-mcp available in all your projects. Omit it to
+register trello-mcp for the current project only (the default `local` scope),
+or use `--scope project` to share it with your team through a `.mcp.json` file
+in the project root.
 
 ---
 
