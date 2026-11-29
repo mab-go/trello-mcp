@@ -19,9 +19,9 @@ func TestResolveVersion(t *testing.T) {
 		module   string
 		want     string
 	}{
-		{"go install tagged version", defaultVersion, "v0.1.3", "0.1.3"},
-		{"go install pseudo-version", defaultVersion, "v0.1.3-0.20261128000000-a34585b7901b", "0.1.3-0.20261128000000-a34585b7901b"},
-		{"ldflags injected wins", "0.1.2", "v0.1.3", "0.1.2"},
+		{"go install tagged version", defaultVersion, "v0.1.3", "v0.1.3"},
+		{"go install pseudo-version", defaultVersion, "v0.1.3-0.20261128000000-a34585b7901b", "v0.1.3-0.20261128000000-a34585b7901b"},
+		{"ldflags injected wins", "v0.1.2", "v0.1.3", "v0.1.2"},
 		{"devel build keeps default", defaultVersion, "(devel)", defaultVersion},
 		{"no module version keeps default", defaultVersion, "", defaultVersion},
 	}
