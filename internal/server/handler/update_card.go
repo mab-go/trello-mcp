@@ -168,6 +168,11 @@ func buildUpdateResponse(args map[string]any, updated *trello.Card, listName str
 	return resp
 }
 
+// resolveBoardForListMove picks the board whose lists are searched for
+// list_name: the explicit board_id argument, else the card's board, else
+// default_board. The chosen board must pass the allowed_boards check before
+// any of its lists are fetched, so list names from a disallowed board are
+// never revealed.
 func (h *TrelloHandler) resolveBoardForListMove(
 	ctx context.Context,
 	log logging.Logger,
@@ -175,24 +180,25 @@ func (h *TrelloHandler) resolveBoardForListMove(
 	cardID string,
 ) (string, *mcp.CallToolResult, error) {
 	boardID, _ := args["board_id"].(string)
-	if boardID != "" {
-		return boardID, nil, nil
+	if boardID == "" {
+		card, err := h.client.GetCard(ctx, cardID)
+		if err != nil {
+			result, apiErr := mapAPIError(log, err)
+			return "", result, apiErr
+		}
+		boardID = card.IDBoard
+	}
+	if boardID == "" {
+		boardID = h.config.DefaultBoard
+	}
+	if boardID == "" {
+		return "", mcp.NewToolResultError(
+			"board_id is required when using list_name (no default_board configured)",
+		), nil
 	}
 
-	card, err := h.client.GetCard(ctx, cardID)
-	if err != nil {
-		result, apiErr := mapAPIError(log, err)
-		return "", result, apiErr
+	if errResult := h.checkAllowedBoard(boardID); errResult != nil {
+		return "", errResult, nil
 	}
-	if card.IDBoard != "" {
-		return card.IDBoard, nil, nil
-	}
-
-	if h.config.DefaultBoard != "" {
-		return h.config.DefaultBoard, nil, nil
-	}
-
-	return "", mcp.NewToolResultError(
-		"board_id is required when using list_name (no default_board configured)",
-	), nil
+	return boardID, nil, nil
 }

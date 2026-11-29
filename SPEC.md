@@ -326,7 +326,9 @@ error.
 
 **Moving cards:** If `list_id` or `list_name` is provided, the card is moved.
 `list_name` requires board context (from `board_id` argument, card's current
-board, or `default_board`).
+board, or `default_board`). If `allowed_boards` is non-empty, that board must be
+in the allowed list; it is checked before its lists are fetched, so list names
+from a disallowed board are never returned.
 
 **Behavior:** Calls `PUT /1/cards/{id}` with only the fields that were provided.
 

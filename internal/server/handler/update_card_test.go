@@ -182,6 +182,27 @@ func TestUpdateCard(t *testing.T) {
 			wantErr: "not in the allowed list",
 		},
 		{
+			// No getBoardListsFn: fetching lists from the disallowed board panics.
+			name:    "list_name with disallowed board_id",
+			args:    map[string]any{"card_id": "c1", "list_name": "Done", "board_id": "secret"},
+			cfg:     &config.Config{AllowedBoards: []string{"b1"}},
+			client:  &mockClient{},
+			wantErr: `board "secret" is not in the allowed list`,
+		},
+		{
+			// No getBoardListsFn: fetching lists from the card's disallowed
+			// board panics instead of leaking its list names.
+			name: "list_name on card in disallowed board",
+			args: map[string]any{"card_id": "c1", "list_name": "Nope"},
+			cfg:  &config.Config{AllowedBoards: []string{"other"}},
+			client: &mockClient{
+				getCardFn: func(_ context.Context, _ string) (*trello.Card, error) {
+					return &trello.Card{ID: "c1", IDBoard: "b1"}, nil
+				},
+			},
+			wantErr: `board "b1" is not in the allowed list`,
+		},
+		{
 			name: "with list_name",
 			args: map[string]any{"card_id": "c1", "list_name": "Done"},
 			cfg:  &config.Config{},
