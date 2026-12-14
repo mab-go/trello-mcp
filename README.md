@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="trello-mcp"  width="85%" src="res/trello-mcp-hero-2172x724.png">
+  <img alt="trello-mcp: Say the word. The board keeps up. A kanban board drawn as a print, a card marked up in red pencil to move to DONE, and the drawing revised with the card in DONE." src="docs/banner/banner.svg">
 </p>
 
 <p align="center">

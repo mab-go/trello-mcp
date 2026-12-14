@@ -39,6 +39,17 @@ jobs:
         with:
           version: v2.11.3
 
+  banner:
+    name: banner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: docs/banner/go.mod
+          cache-dependency-path: docs/banner/go.sum
+      - run: make banner:check
+
   cyclomatic-complexity:
     name: cyclomatic-complexity
     runs-on: ubuntu-latest

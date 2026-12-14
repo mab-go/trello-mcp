@@ -95,7 +95,14 @@ internal/
   trello/
     client.go     # Thin HTTP client over net/http, appends key+token
     types.go      # Typed structs for Trello API responses
+docs/
+  banner/         # README banner, social preview, and mark, drawn with Pinax
 ```
+
+`docs/banner` is a Go module of its own (so the main module doesn't depend on
+Pinax). Change the drawing only through its code, then run `make banner`;
+`make banner:check` (run in CI) fails if the committed SVGs are stale. See
+`docs/banner/README.md`.
 
 Config lives at `~/.config/trello-mcp/config.json` (`api_key`, `token`, optional
 `default_board`, optional `allowed_boards`).
