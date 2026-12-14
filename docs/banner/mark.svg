@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120">
+<title>trello-mcp</title>
+<rect width="120" height="120" rx="16" fill="#f4ecd9"/>
+<polygon points="12.0,38.0 98.0,38.0 98.0,100.0 12.0,100.0" fill="#fbf7ee" stroke="#23282a" stroke-width="3.6" stroke-linejoin="round"/>
+<polygon points="24.0,51.0 56.0,51.0 56.0,60.0 24.0,60.0" fill="#b5603a"/>
+<polyline points="26.0,74.0 80.0,74.0" fill="none" stroke="#cdbf9e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="26.0,87.0 60.0,87.0" fill="none" stroke="#cdbf9e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="91.0,8.3 115.0,49.9 67.0,49.9" fill="#fbf7ee" stroke="#bf3a2b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M86.66 45.00L86.66 29.67L91.00 29.67Q93.11 29.67 94.28 30.72Q95.47 31.77 95.47 33.64Q95.47 34.81 94.72 35.77Q93.98 36.70 92.78 36.94L92.78 37.00Q93.69 37.11 94.36 37.62Q95.06 38.16 95.44 38.97Q95.83 39.77 95.83 40.73Q95.83 42.72 94.61 43.86Q93.42 45.00 91.31 45.00L86.66 45.00ZM88.50 36.20L90.98 36.20Q92.20 36.20 92.89 35.55Q93.61 34.91 93.61 33.78Q93.61 32.67 92.92 32.02Q92.22 31.38 91.00 31.38L88.50 31.38L88.50 36.20ZM88.50 43.30L91.11 43.30Q92.44 43.30 93.19 42.61Q93.97 41.89 93.97 40.67Q93.97 39.41 93.19 38.64Q92.44 37.84 91.11 37.84L88.50 37.84L88.50 43.30Z" fill="#bf3a2b"/>
+</svg>

@@ -37,6 +37,7 @@ OPEN ?= $(shell command -v xdg-open 2>/dev/null || echo "open")
         test test\:cover \
         lint lint\:fix fmt vet cyclo \
         mod\:tidy mod\:verify \
+        banner banner\:check \
         clean clean\:cache clean\:all \
         versions
 
@@ -145,6 +146,16 @@ mod\:tidy: ## Run go mod tidy
 
 mod\:verify: ## Run go mod verify
 	go mod verify
+
+#------------------------------------------------------------------------------
+# Banner
+#------------------------------------------------------------------------------
+
+banner: ## Redraw the README banner, social preview, and mark in docs/banner
+	cd docs/banner && go run . -out .
+
+banner\:check: ## Fail if docs/banner's SVGs differ from what its program draws
+	cd docs/banner && go run . -out . -check
 
 #------------------------------------------------------------------------------
 # Clean
