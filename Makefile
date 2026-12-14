@@ -15,6 +15,8 @@ GOLANGCI_LINT_VERSION ?= v2.11.3
 GOIMPORTS_VERSION ?= v0.38.0
 # Pinned gocyclo (github.com/fzipp/gocyclo); bump for `make cyclo` reproducibility.
 GOCYCLO_VERSION ?= v0.6.0
+# Pinned govulncheck (golang.org/x/vuln) for `make vuln`; it fetches the vulnerability database fresh on every run.
+GOVULNCHECK_VERSION ?= v1.10.0
 
 # golangci-lint must be built with Go >= go.mod; auto follows deps' older go version, so pin to module Go.
 GO_MOD_VERSION := $(shell grep -E '^go ' go.mod | head -1 | awk '{print $$2}')
@@ -35,7 +37,7 @@ OPEN ?= $(shell command -v xdg-open 2>/dev/null || echo "open")
         setup \
         build install run \
         test test\:cover \
-        lint lint\:fix fmt vet cyclo \
+        lint lint\:fix fmt vet cyclo vuln \
         mod\:tidy mod\:verify \
         banner banner\:check \
         clean clean\:cache clean\:all \
@@ -136,6 +138,9 @@ vet: ## Run go vet
 cyclo: ## Run gocyclo; run 'make setup' first
 	@test -x $(GOCYCLO) || (echo "Run 'make setup' to install gocyclo" && exit 1)
 	$(GOCYCLO) -over 10 -ignore '_test\.go$$' .
+
+vuln: ## Scan dependencies and the Go standard library for known vulnerabilities (govulncheck)
+	GOTOOLCHAIN=$(TOOLCHAIN_FOR_TOOLS) go run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) ./...
 
 #------------------------------------------------------------------------------
 # Module
