@@ -32,6 +32,13 @@ make test
 
 Optional coverage report: `make test:cover`. See `make help` for other targets.
 
+`make vuln` runs govulncheck over the dependencies and the Go standard library,
+on go.mod's Go version (a newer local Go would scan its own, already fixed
+standard library). The `govulncheck` workflow runs it on every push and pull
+request, and weekly. Run it before tagging a release. When it flags the
+standard library, raise the `go` line in `go.mod` and the Dockerfile's builder
+image to the fixed patch release.
+
 The binary is `trello-mcp`. It has two modes: `trello-mcp auth` (credential
 validation) and the default MCP server mode (stdio).
 
