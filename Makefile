@@ -22,7 +22,8 @@ GOVULNCHECK_VERSION ?= v1.10.0
 GO_MOD_VERSION := $(shell grep -E '^go ' go.mod | head -1 | awk '{print $$2}')
 TOOLCHAIN_FOR_TOOLS ?= go$(GO_MOD_VERSION)
 
-VERSION := $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
+# A Git tag name can hold shell syntax, and recipes pass VERSION to a shell: take a plain name, else "dev".
+VERSION := $(shell git describe --tags --always --dirty 2>/dev/null | LC_ALL=C grep -Ex '[A-Za-z0-9][A-Za-z0-9._+-]*' || echo "dev")
 COMMIT  := $(shell git rev-parse HEAD 2>/dev/null || echo "unknown")
 DATE    := $(shell date -u +%Y-%m-%d)
 
@@ -92,17 +93,17 @@ setup: ## Install required Go tools into ./bin (project-local)
 
 build: ## Build binary to ./bin/trello-mcp with version ldflags
 	@mkdir -p $(BIN)
-	go build -o $(BINARY) -ldflags "$(LDFLAGS)" ./cmd/trello-mcp
+	go build -o $(BINARY) -ldflags '$(LDFLAGS)' ./cmd/trello-mcp
 
 install: ## Run go install with same ldflags (installs to GOPATH/bin or GOBIN)
-	go install -ldflags "$(LDFLAGS)" ./cmd/trello-mcp
+	go install -ldflags '$(LDFLAGS)' ./cmd/trello-mcp
 
 #------------------------------------------------------------------------------
 # Run
 #------------------------------------------------------------------------------
 
 run: ## Run via go run (optional: ARGS="--flags")
-	go run -ldflags "$(LDFLAGS)" ./cmd/trello-mcp $(ARGS)
+	go run -ldflags '$(LDFLAGS)' ./cmd/trello-mcp $(ARGS)
 
 #------------------------------------------------------------------------------
 # Test
